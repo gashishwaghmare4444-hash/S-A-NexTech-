@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S&A NexTech Tools — Simple tools for smarter thinking.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#" data-page="home">S&A NexTech<em>.</em></a>
+    <ul class="nav-links">
+      <li><a class="nav-link active" data-page="home">Home</a></li>
+      <li><a class="nav-link" data-page="home" data-scroll="tools">Tools</a></li>
+      <li><a class="nav-link" data-page="about">About</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ===== HOME PAGE ===== -->
+  <div id="page-home" class="page active">
+
+    <section class="hero">
+      <div class="hero-bg-glow"></div>
+      <div class="hero-pill">✦ Four tools. Zero friction.</div>
+      <h1 class="hero-title">S&A NexTech<span class="accent-text">Tools</span></h1>
+      <p class="hero-sub">Simple tools for smarter thinking.<br/>No sign-up. No noise. Just useful.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" data-scroll="tools">Explore tools ↓</button>
+        <button class="btn btn-ghost" data-page="about">About the project</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-n">4</span><span class="stat-l">Tools</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-n">1000+</span><span class="stat-l">Ideas</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-n">0</span><span class="stat-l">Sign-ups</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-n">∞</span><span class="stat-l">Combinations</span></div>
+      </div>
+    </section>
+
+    <section class="tools-section" id="tools">
+      <p class="section-eyebrow">// Available tools</p>
+      <div class="tools-grid">
+
+        <article class="tool-card" data-color="green" data-page="eli10">
+          <div class="card-icon">🧒</div>
+          <h3>Explain Like I'm 10</h3>
+          <p>Type any complex concept and get a jargon-free explanation anyone can understand.</p>
+          <div class="card-footer">
+            <span class="card-tag">SIMPLIFY</span>
+            <button class="btn btn-card btn-card-green" data-page="eli10">Open tool →</button>
+          </div>
+        </article>
+
+        <article class="tool-card" data-color="blue" data-page="spark">
+          <div class="card-icon">⚡</div>
+          <h3>Idea Spark</h3>
+          <p>Generate random ideas for startups, YouTube videos, robotics projects, or short films.</p>
+          <div class="card-footer">
+            <span class="card-tag">GENERATE</span>
+            <button class="btn btn-card btn-card-blue" data-page="spark">Open tool →</button>
+          </div>
+        </article>
+
+        <article class="tool-card" data-color="orange" data-page="now">
+          <div class="card-icon">🎲</div>
+          <h3>What Should I Do Now?</h3>
+          <p>Bored or stuck? Get a random productive or fun activity suggestion in one click.</p>
+          <div class="card-footer">
+            <span class="card-tag">SUGGEST</span>
+            <button class="btn btn-card btn-card-orange" data-page="now">Open tool →</button>
+          </div>
+        </article>
+
+        <article class="tool-card" data-color="pink" data-page="namegen">
+          <div class="card-icon">✨</div>
+          <h3>Startup Name Generator</h3>
+          <p>Generate creative, brand-ready startup names from curated tech and futuristic word banks.</p>
+          <div class="card-footer">
+            <span class="card-tag">CREATE</span>
+            <button class="btn btn-card btn-card-pink" data-page="namegen">Open tool →</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== TOOL: ELI10 ===== -->
+  <div id="page-eli10" class="page">
+    <div class="tool-page">
+      <button class="back-btn" data-page="home">← Back to tools</button>
+      <div class="tool-header">
+        <span class="tool-header-icon">🧒</span>
+        <div>
+          <h2>Explain Like I'm 10</h2>
+          <p>Enter any topic and get a plain-language explanation — no jargon, no fluff.</p>
+        </div>
+      </div>
+      <div class="input-row">
+        <input type="text" id="eli10-input" class="text-input" placeholder="e.g. Black holes, Blockchain, DNA…" />
+        <button class="btn btn-green" id="eli10-btn">Explain it →</button>
+      </div>
+      <div class="loading-dots" id="eli10-loading">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="result-card result-green" id="eli10-result">
+        <p class="result-label label-green">Simple Explanation</p>
+        <p class="result-text" id="eli10-text"></p>
+      </div>
+      <div class="topic-chips">
+        <p class="chips-label">Try these topics:</p>
+        <div class="chips-row" id="eli10-chips"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOOL: IDEA SPARK ===== -->
+  <div id="page-spark" class="page">
+    <div class="tool-page">
+      <button class="back-btn" data-page="home">← Back to tools</button>
+      <div class="tool-header">
+        <span class="tool-header-icon">⚡</span>
+        <div>
+          <h2>Idea Spark</h2>
+          <p>Pick a category and generate a fresh, unexpected idea instantly.</p>
+        </div>
+      </div>
+      <div class="input-row">
+        <select class="select-input" id="spark-category">
+          <option value="startup">🚀 Startup Ideas</option>
+          <option value="youtube">🎬 YouTube Video Ideas</option>
+          <option value="robotics">🤖 Robotics Project Ideas</option>
+          <option value="film">🎥 Short Film Ideas</option>
+        </select>
+        <button class="btn btn-blue" id="spark-btn">Generate ⚡</button>
+      </div>
+      <div class="result-card result-blue" id="spark-result">
+        <p class="result-label label-blue">Your Idea</p>
+        <p class="result-text" id="spark-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOOL: WHAT NOW ===== -->
+  <div id="page-now" class="page">
+    <div class="tool-page">
+      <button class="back-btn" data-page="home">← Back to tools</button>
+      <div class="tool-header">
+        <span class="tool-header-icon">🎲</span>
+        <div>
+          <h2>What Should I Do Now?</h2>
+          <p>Roll the dice and get a random suggestion to snap out of your rut.</p>
+        </div>
+      </div>
+      <button class="btn btn-orange btn-wide" id="now-btn">Roll the dice 🎲</button>
+      <div class="result-card result-orange" id="now-result">
+        <p class="result-label label-orange">Your Activity</p>
+        <p class="result-text" id="now-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOOL: STARTUP NAME GENERATOR ===== -->
+  <div id="page-namegen" class="page">
+    <div class="tool-page">
+      <button class="back-btn" data-page="home">← Back to tools</button>
+      <div class="tool-header">
+        <span class="tool-header-icon">✨</span>
+        <div>
+          <h2>Startup Name Generator</h2>
+          <p>Generate a creative, brand-ready startup name. Click again for a new one.</p>
+        </div>
+      </div>
+      <button class="btn btn-pink btn-wide" id="namegen-btn">Generate Name ✨</button>
+      <div class="result-card result-pink" id="namegen-result">
+        <p class="result-label label-pink">Your Startup Name</p>
+        <p class="result-text result-big" id="namegen-text"></p>
+        <p class="result-sub" id="namegen-tagline"></p>
+      </div>
+      <div class="name-history" id="name-history">
+        <p class="chips-label">Recent names:</p>
+        <div class="chips-row" id="history-chips"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ABOUT PAGE ===== -->
+  <div id="page-about" class="page">
+    <div class="about-page">
+      <button class="back-btn" data-page="home">← Back home</button>
+      <h2>About <span class="accent-text">NEXO Tools</span></h2>
+      <p class="about-body">NEXO Tools is a collection of lightweight, no-nonsense micro-tools designed to help people think clearly, generate fresh ideas, and break through mental blocks — all without signing up or downloading anything.</p>
+      <p class="about-body">Every tool is built around radical simplicity: one input or one button, one instant result. No distractions. Whether you're a student, creator, developer, or entrepreneur — there's something here to spark your next idea or get you unstuck in under 10 seconds.</p>
+      <div class="about-grid">
+        <div class="about-card"><div class="about-icon">🧒</div><h4>Explain Like I'm 10</h4><p>Complex topics made simple. Type anything, get instant clarity.</p></div>
+        <div class="about-card"><div class="about-icon">⚡</div><h4>Idea Spark</h4><p>Random ideas across 4 creative categories to kick-start thinking.</p></div>
+        <div class="about-card"><div class="about-icon">🎲</div><h4>What Should I Do Now?</h4><p>A nudge when you need one — productive or playful.</p></div>
+        <div class="about-card"><div class="about-icon">✨</div><h4>Startup Name Generator</h4><p>Creative brand names generated from curated word banks.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-left">
+      <span class="footer-logo">S&A NexTech<em>.</em></span>
+      <p>Built to help people think, learn, and create ideas.</p>
+    </div>
+    <div class="footer-dots">
+      <span class="dot dot-green"></span>
+      <span class="dot dot-blue"></span>
+      <span class="dot dot-orange"></span>
+      <span class="dot dot-pink"></span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
